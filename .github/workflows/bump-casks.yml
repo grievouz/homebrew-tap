@@ -1,0 +1,53 @@
+name: Bump casks
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump-casks
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Bump casks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bump() {
+            local cask="$1"
+            local version
+            if ! version="$(.github/scripts/bump-cask.sh "$@")"; then
+              echo "::error::failed to bump ${cask}"
+              failed=1
+              git checkout -- "Casks/${cask}.rb"
+              return
+            fi
+            if [[ -n "$version" ]]; then
+              git add "Casks/${cask}.rb"
+              git commit -m "${cask} ${version}"
+            fi
+          }
+
+          failed=0
+          bump alacritty alacritty/alacritty \
+            "sha256=Alacritty-v{version}.dmg"
+          bump ytm-rs grapedjuice/ytm-rs \
+            "arm=ytm-rs-setup-{version}-macos-aarch64.dmg" \
+            "intel=ytm-rs-setup-{version}-macos-x86_64.dmg"
+
+          git push
+          exit "$failed"
