@@ -1,6 +1,6 @@
 cask "aerospace" do
-  version "0.1.7"
-  sha256 "8dec18fe25cb247f8bd53cbdddd2963672ec4532c730920edcdf02b85447cb2b"
+  version "0.1.9"
+  sha256 "5b4066385c6e7476240af72707856c235cde88f34d1c109bf9c4b17eb924826e"
 
   url "https://github.com/grievouz/AeroSpace/releases/download/per-monitor-v#{version}/AeroSpace-v#{version}.zip"
   name "AeroSpace"
