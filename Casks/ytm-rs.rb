@@ -1,9 +1,9 @@
 cask "ytm-rs" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "0.5.1"
-  sha256 arm:   "b98d0d41d1d39b1d96f1d81dc1429b8334b1dd43f5ca46e5984d31f2d36e07e5",
-         intel: "5767155f6c710211a075aaf2e76487834145146b71fa3c5c35352ec8377c7e8b"
+  version "0.5.2"
+  sha256 arm:   "424fc2e160cabca167e5b6f95d5d2536c56c69966ab360326e90a538679faea9",
+         intel: "f7b7d589334aa64bc813efb08c5de44934372b55a81a0ec0a1b5de07d69b6f1e"
 
   url "https://github.com/grapedjuice/ytm-rs/releases/download/v#{version}/ytm-rs-setup-#{version}-macos-#{arch}.dmg"
   name "ytm-rs"
