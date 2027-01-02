@@ -1,8 +1,8 @@
 cask "swift-quit" do
   version "1.0.1"
-  sha256 "3797f108423babb3bc8a805832689e1ee8c504ed0d8408f57c79dc2540b77d7c"
+  sha256 "1074faf454be1191e83a5bdb7806d3bdcb240fd7952df396c39319d29f5b307a"
 
-  url "https://github.com/grievouz/swift-quit/releases/download/v#{version}/swift-quit-#{version}-universal.dmg"
+  url "https://github.com/grievouz/homebrew-tap/releases/download/swift-quit-#{version}/swift-quit-#{version}-universal.zip"
   name "Swift Quit"
   desc "Quit apps after their last window closes"
   homepage "https://github.com/grievouz/swift-quit"
