@@ -1,8 +1,8 @@
 cask "multiplay" do
   version "0.2.0"
-  sha256 "dc52c385aec800f3881b87dbdc7ba942f665183722150f40e77ddc241300d20b"
+  sha256 "1b52f2ee43ec7e3c42e4836edfef32df899d70052dc8d854c61df2bfb77f5b76"
 
-  url "https://github.com/grievouz/multiplay/releases/download/v#{version}/multiplay-#{version}-arm64.zip"
+  url "https://github.com/grievouz/homebrew-tap/releases/download/multiplay-#{version}/multiplay-#{version}.zip"
   name "multiplay"
   desc "Play and mix many YouTube videos at once"
   homepage "https://github.com/grievouz/multiplay"
