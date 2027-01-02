@@ -1,8 +1,8 @@
 cask "alacritty" do
   version "0.17.0"
-  sha256 "ad8d7de35fb38e43184776cac6dfee05ca325caa0b6639a06a55e54e4b026620"
+  sha256 "adb9852ac078062187e463321fc2fdb1499111959351638ac3b6f3a8a0b2bf99"
 
-  url "https://github.com/alacritty/alacritty/releases/download/v#{version}/Alacritty-v#{version}.dmg"
+  url "https://github.com/grievouz/homebrew-tap/releases/download/alacritty-#{version}/Alacritty-#{version}.zip"
   name "Alacritty"
   desc "GPU-accelerated terminal emulator"
   homepage "https://github.com/alacritty/alacritty/"
