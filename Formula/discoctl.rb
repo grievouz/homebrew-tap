@@ -5,12 +5,12 @@ class Discoctl < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/grievouz/discoctl/releases/download/v#{version}/discoctl-aarch64-apple-darwin.tar.gz"
-      sha256 "50f1604067f3b3724bfe85fea5bd02b22663e4d3e2d081e4155f40061264bf9f"
+      url "https://github.com/grievouz/homebrew-tap/releases/download/discoctl-#{version}/discoctl-aarch64-apple-darwin.tar.gz"
+      sha256 "5d6f04353f0126f8348ba71f232b138156db893cafd88236a744b681e47879b1"
     end
     on_intel do
-      url "https://github.com/grievouz/discoctl/releases/download/v#{version}/discoctl-x86_64-apple-darwin.tar.gz"
-      sha256 "2abfceccec6ae6bb0d8645cc26fe42f5cc3a64069d8129856b107e95b53ff3c1"
+      url "https://github.com/grievouz/homebrew-tap/releases/download/discoctl-#{version}/discoctl-x86_64-apple-darwin.tar.gz"
+      sha256 "89e4683fa7e716b40cbdcf5af230d329898091a2ff77026a29c4e01a851c55fb"
     end
   end
 
