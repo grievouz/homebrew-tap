@@ -22,7 +22,7 @@ codesign --verify --strict -R='anchor apple generic and certificate leaf[subject
 printf '%s\n' "$NOTARY_KEY" > "$dir/key.p8"
 notary=(--key "$dir/key.p8" --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER")
 ditto -c -k --keepParent "$APP" "$dir/app.zip"
-xcrun notarytool submit "$dir/app.zip" "${notary[@]}" --wait --timeout 30m --output-format json > "$dir/result.json" || true
+xcrun notarytool submit "$dir/app.zip" "${notary[@]}" --wait --timeout 5h --output-format json > "$dir/result.json" || true
 cat "$dir/result.json"
 if [[ "$(plutil -extract status raw "$dir/result.json")" != Accepted ]]; then
   xcrun notarytool log "$(plutil -extract id raw "$dir/result.json")" "${notary[@]}" || true
