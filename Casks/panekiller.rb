@@ -1,6 +1,6 @@
 cask "panekiller" do
-  version "0.1.0"
-  sha256 "bd5e230797df25bb1c115f8aa7a66634bb7046f5df6ae5dc5d841f7b817b6ade"
+  version "0.1.1"
+  sha256 "f54fabc190a71b778eef07a83221cf57f3148aeeb77633f710add0a35ad3b881"
 
   url "https://github.com/grievouz/panekiller/releases/download/v#{version}/Panekiller-#{version}-arm64.zip"
   name "Panekiller"
