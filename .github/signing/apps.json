@@ -1,5 +1,0 @@
-[
-  { "cask": "alacritty", "repo": "alacritty/alacritty", "asset": "Alacritty-v{version}.dmg", "app": "Alacritty", "id": "org.alacritty", "entitlements": ".github/signing/alacritty.plist" },
-  { "cask": "multiplay", "repo": "grievouz/multiplay", "asset": "multiplay-{version}-arm64.zip", "app": "multiplay", "id": "io.github.grievouz.multiplay" },
-  { "cask": "panekiller", "repo": "grievouz/panekiller", "asset": "Panekiller-{version}-arm64.zip", "app": "Panekiller", "id": "io.github.grievouz.panekiller" }
-]

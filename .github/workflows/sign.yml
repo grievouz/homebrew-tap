@@ -1,0 +1,99 @@
+name: Sign packages
+
+# Takes new releases of everything in .github/signing/packages.json, signs them, has Apple notarize them, and publishes
+# them as releases of this repo, where the casks and formulas get them from. The keys are in the `signing` environment,
+# which only main can use.
+on:
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+  push: # Other repos push their new versions here.
+    branches: [main]
+    paths: ["Casks/**", "Formula/**", ".github/signing/**", ".github/scripts/**", .github/workflows/sign.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sign
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      packages: ${{ steps.check.outputs.packages }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          packages="$(.github/scripts/package.rb check)"
+          echo "packages=$packages" >> "$GITHUB_OUTPUT"
+
+  sign:
+    needs: check
+    if: needs.check.outputs.packages != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJson(needs.check.outputs.packages) }}
+    name: ${{ matrix.package.name }} ${{ matrix.package.version }}
+    environment: signing
+    runs-on: macos-26
+    timeout-minutes: 330
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NAME: ${{ matrix.package.name }}
+      VERSION: ${{ matrix.package.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - run: mkdir "$RUNNER_TEMP/from" "$RUNNER_TEMP/signed"
+      - name: Get the signed files
+        if: matrix.package.signed
+        run: gh release download "$NAME-$VERSION" -R "$GITHUB_REPOSITORY" -D "$RUNNER_TEMP/signed"
+      - name: Sign and notarize
+        if: ${{ !matrix.package.signed }}
+        env:
+          ENTITLEMENTS: ${{ matrix.package.entitlements }}
+          CERTIFICATE: ${{ secrets.DEVELOPER_ID_P12 }}
+          CERTIFICATE_PASSWORD: ${{ secrets.DEVELOPER_ID_PASSWORD }}
+          NOTARY_KEY: ${{ secrets.NOTARY_KEY }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER: ${{ secrets.NOTARY_ISSUER }}
+        run: |
+          .github/scripts/package.rb get "$NAME" "$VERSION" "$RUNNER_TEMP/from"
+          .github/scripts/sign.sh "$RUNNER_TEMP/from" "$RUNNER_TEMP/signed"
+      - name: Publish
+        if: ${{ !matrix.package.signed }}
+        env:
+          REPO: ${{ matrix.package.repo }}
+          TAG: ${{ matrix.package.tag }}
+        run: |
+          gh release create "$NAME-$VERSION" "$RUNNER_TEMP/signed"/* -R "$GITHUB_REPOSITORY" --title "$NAME $VERSION" \
+            --notes "[$REPO $VERSION](https://github.com/$REPO/releases/tag/$TAG), signed by grievouz and notarized by Apple. The source code is there too."
+      - name: Update the tap
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Another package may push at the same moment. Then start over from the newest main.
+          for _ in {1..10}; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            .github/scripts/package.rb point "$NAME" "$VERSION" "$RUNNER_TEMP/signed"
+            .github/scripts/readme.rb
+            git diff --quiet && exit 0
+            git commit -qam "build: bump $NAME to $VERSION"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((RANDOM % 5 + 1))
+          done
+          echo "::error::couldn't push $NAME"
+          exit 1

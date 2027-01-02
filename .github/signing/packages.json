@@ -1,0 +1,11 @@
+[
+  { "file": "Casks/aerospace.rb", "repo": "grievouz/AeroSpace", "tag": "per-monitor-v{version}", "asset": "AeroSpace-v{version}.zip" },
+  { "file": "Casks/alacritty.rb", "repo": "alacritty/alacritty", "asset": "Alacritty-v{version}.dmg", "entitlements": ".github/signing/alacritty.plist" },
+  { "file": "Casks/deskwarden.rb", "repo": "grievouz/deskwarden", "asset": "Deskwarden-{version}-arm64.zip" },
+  { "file": "Casks/multiplay.rb", "repo": "grievouz/multiplay", "asset": "multiplay-{version}-arm64.zip" },
+  { "file": "Casks/panekiller.rb", "repo": "grievouz/panekiller", "asset": "Panekiller-{version}-arm64.zip" },
+  { "file": "Casks/swift-quit.rb", "repo": "grievouz/swift-quit", "asset": "swift-quit-{version}-universal.dmg" },
+  { "file": "Casks/ytm-rs.rb", "repo": "grapedjuice/ytm-rs", "asset": "ytm-rs-setup-{version}-macos-{arch}.dmg", "arch": { "arm": "aarch64", "intel": "x86_64" } },
+  { "file": "Formula/discoctl.rb", "repo": "grievouz/discoctl", "asset": "discoctl-{arch}-apple-darwin.tar.gz", "arch": { "arm": "aarch64", "intel": "x86_64" } },
+  { "file": "Formula/git-wt.rb", "repo": "grievouz/git-wt", "asset": "git-wt-{arch}-apple-darwin.tar.gz", "arch": { "arm": "aarch64", "intel": "x86_64" } }
+]
