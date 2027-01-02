@@ -114,5 +114,5 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           .github/scripts/readme.rb
-          git commit -m "$CASK $VERSION" "$file" README.md
+          git commit -m "build: bump $CASK to $VERSION" "$file" README.md
           git push origin HEAD:main

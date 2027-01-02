@@ -39,7 +39,7 @@ jobs:
             if [[ -n "$version" ]]; then
               .github/scripts/readme.rb
               git add "Casks/${cask}.rb" README.md
-              git commit -m "${cask} ${version}"
+              git commit -m "build: bump ${cask} to ${version}"
             fi
           }
 
