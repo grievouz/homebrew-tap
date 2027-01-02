@@ -1,8 +1,8 @@
 cask "panekiller" do
-  version "0.1.3"
-  sha256 "cc173abfb2ed3e6a3831fa798c47374e0e44cee5227e029badff43ac71564e23"
+  version "0.1.4"
+  sha256 "07f5b44630b9686d94fcc2f48707172ea07057cc1fee429019c638eb80c8e2e2"
 
-  url "https://github.com/grievouz/homebrew-tap/releases/download/panekiller-#{version}/Panekiller-#{version}.zip"
+  url "https://github.com/grievouz/homebrew-tap/releases/download/panekiller-#{version}/Panekiller-#{version}-arm64.zip"
   name "Panekiller"
   desc "Tiling window manager with workspaces"
   homepage "https://github.com/grievouz/panekiller"
