@@ -1,8 +1,8 @@
 cask "deskwarden" do
-  version "0.1.3"
-  sha256 "6b966e9d66981aa78cc586ad0ee3a60ae338cbcc0af58148a3d6e25dc82b3af8"
+  version "0.1.6"
+  sha256 "2554f90e66ecff985c7842afc51210b4747d40e940006aa4eadf44ad4bb37b0f"
 
-  url "https://github.com/grievouz/homebrew-tap/releases/download/deskwarden-#{version}/Deskwarden-#{version}-arm64.zip"
+  url "https://github.com/grievouz/deskwarden/releases/download/v#{version}/Deskwarden-#{version}-arm64.zip"
   name "Deskwarden"
   desc "Menu bar SSH agent and secrets socket for Bitwarden vaults"
   homepage "https://github.com/grievouz/deskwarden"
