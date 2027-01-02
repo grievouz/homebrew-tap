@@ -1,8 +1,8 @@
 cask "aerospace" do
   version "0.1.10"
-  sha256 "027943a5f470e1c65d936a8a8fa6424c29b8badc4ee2565989ca0d297675d73a"
+  sha256 "8ebc68294c3ef1ac8231ea635de42d81610865d9a3ee1bf7a5ae7f5bcf8499f6"
 
-  url "https://github.com/grievouz/AeroSpace/releases/download/per-monitor-v#{version}/AeroSpace-v#{version}.zip"
+  url "https://github.com/grievouz/homebrew-tap/releases/download/aerospace-#{version}/AeroSpace-v#{version}.zip"
   name "AeroSpace"
   desc "Tiling window manager with per-monitor workspaces"
   homepage "https://github.com/grievouz/AeroSpace"
