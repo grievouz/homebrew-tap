@@ -1,7 +1,7 @@
 name: Sign apps
 
 # Takes new releases of the apps in .github/signing/apps.json, signs them, has Apple notarize them, and publishes them as
-# releases of this repo, where the casks get them from. The keys are in the `signing` environment, which asks for approval.
+# releases of this repo, where the casks get them from. The keys are in the `signing` environment, which only main can use.
 on:
   schedule:
     - cron: "47 * * * *"
