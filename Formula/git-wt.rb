@@ -6,12 +6,12 @@ class GitWt < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/grievouz/git-wt/releases/download/v#{version}/git-wt-aarch64-apple-darwin.tar.gz"
-      sha256 "2c5ef66bec089a5a4d030c32a0d4ae36ca0dc23cf72097ff59453813ee424c33"
+      url "https://github.com/grievouz/homebrew-tap/releases/download/git-wt-#{version}/git-wt-aarch64-apple-darwin.tar.gz"
+      sha256 "2fb0ff5483172e1d0cfc40ed4507922a209db6acade6608d97eb6cc746c53f6a"
     end
     on_intel do
-      url "https://github.com/grievouz/git-wt/releases/download/v#{version}/git-wt-x86_64-apple-darwin.tar.gz"
-      sha256 "f8252f57861ba74110417883b8cbf2fe0e105abaaf927f3d9cd1bf68466b889f"
+      url "https://github.com/grievouz/homebrew-tap/releases/download/git-wt-#{version}/git-wt-x86_64-apple-darwin.tar.gz"
+      sha256 "120e9208f322756766a1639aa272f2e5b639ad0c9460be388a27e9f25ff17392"
     end
   end
 
