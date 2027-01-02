@@ -43,8 +43,6 @@ jobs:
           }
 
           failed=0
-          bump alacritty alacritty/alacritty \
-            "sha256=Alacritty-v{version}.dmg"
           bump ytm-rs grapedjuice/ytm-rs \
             "arm=ytm-rs-setup-{version}-macos-aarch64.dmg" \
             "intel=ytm-rs-setup-{version}-macos-x86_64.dmg"

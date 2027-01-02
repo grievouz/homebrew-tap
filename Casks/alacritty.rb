@@ -8,7 +8,7 @@ cask "alacritty" do
   homepage "https://github.com/alacritty/alacritty/"
 
   livecheck do
-    url :url
+    url "https://github.com/alacritty/alacritty"
     strategy :github_latest
   end
 

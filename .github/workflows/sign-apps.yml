@@ -1,0 +1,117 @@
+name: Sign apps
+
+# Takes new releases of the apps in .github/signing/apps.json, signs them, has Apple notarize them, and publishes them as
+# releases of this repo, where the casks get them from. The keys are in the `signing` environment, which asks for approval.
+on:
+  schedule:
+    - cron: "47 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/signing/**", .github/workflows/sign-apps.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sign-apps
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.check.outputs.apps }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          new='[]'
+          while read -r app; do
+            cask="$(jq -r .cask <<<"$app")"
+            tag="$(gh api "repos/$(jq -r .repo <<<"$app")/releases/latest" --jq .tag_name)"
+            [[ "$tag" =~ ^v[0-9]+(\.[0-9]+)+$ ]] || { echo "::error::$cask has an unexpected tag $tag"; exit 1; }
+            if gh release view "$cask-${tag#v}" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              echo "$cask ${tag#v} is already signed"
+            else
+              echo "$cask ${tag#v} is new"
+              new="$(jq -c --argjson app "$app" --arg version "${tag#v}" '. + [$app + {version: $version}]' <<<"$new")"
+            fi
+          done < <(jq -c '.[]' .github/signing/apps.json)
+          echo "apps=$new" >> "$GITHUB_OUTPUT"
+
+  sign:
+    needs: check
+    if: needs.check.outputs.apps != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 1 # They all push to main.
+      matrix:
+        app: ${{ fromJson(needs.check.outputs.apps) }}
+    name: ${{ matrix.app.cask }} ${{ matrix.app.version }}
+    environment: signing
+    runs-on: macos-26
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CASK: ${{ matrix.app.cask }}
+      REPO: ${{ matrix.app.repo }}
+      ASSET: ${{ matrix.app.asset }}
+      NAME: ${{ matrix.app.app }}
+      ID: ${{ matrix.app.id }}
+      ENTITLEMENTS: ${{ matrix.app.entitlements }}
+      VERSION: ${{ matrix.app.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Get the app
+        run: |
+          asset="${ASSET//\{version\}/$VERSION}"
+          gh release download "v$VERSION" -R "$REPO" -p "$asset" -D "$RUNNER_TEMP"
+          digest="$(gh api "repos/$REPO/releases/tags/v$VERSION" --jq ".assets[] | select(.name == \"$asset\") | .digest // \"\"")"
+          [[ -z "$digest" ]] || echo "${digest#sha256:}  $RUNNER_TEMP/$asset" | shasum -a 256 -c -
+          mkdir "$RUNNER_TEMP/from" "$RUNNER_TEMP/signed"
+          if [[ "$asset" == *.dmg ]]; then
+            hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/from" "$RUNNER_TEMP/$asset"
+          else
+            ditto -xk "$RUNNER_TEMP/$asset" "$RUNNER_TEMP/from"
+          fi
+          app="$RUNNER_TEMP/signed/$NAME.app"
+          ditto "$RUNNER_TEMP/from/$NAME.app" "$app"
+          [[ "$(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist")" == "$ID" ]]
+          [[ "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" == "$VERSION" ]]
+          echo "APP=$app" >> "$GITHUB_ENV"
+      - name: Sign and notarize it
+        env:
+          CERTIFICATE: ${{ secrets.DEVELOPER_ID_P12 }}
+          CERTIFICATE_PASSWORD: ${{ secrets.DEVELOPER_ID_PASSWORD }}
+          NOTARY_KEY: ${{ secrets.NOTARY_KEY }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER: ${{ secrets.NOTARY_ISSUER }}
+        run: .github/scripts/sign-app.sh
+      - name: Publish it
+        run: |
+          zip="$RUNNER_TEMP/$NAME-$VERSION.zip"
+          ditto -c -k --keepParent "$APP" "$zip"
+          SHA="$(shasum -a 256 "$zip" | cut -d' ' -f1)"
+          export SHA
+          gh release create "$CASK-$VERSION" "$zip" -R "$GITHUB_REPOSITORY" --title "$NAME $VERSION" \
+            --notes "The build from [$REPO](https://github.com/$REPO/releases/tag/v$VERSION), signed by grievouz and notarized by Apple."
+          file="Casks/$CASK.rb"
+          git pull -q origin main
+          export URL="https://github.com/$GITHUB_REPOSITORY/releases/download/$CASK-#{version}/$NAME-#{version}.zip"
+          perl -pi -e 's/^  version "[^"]+"$/  version "$ENV{VERSION}"/; s/^  sha256 "[0-9a-f]{64}"$/  sha256 "$ENV{SHA}"/; s/^  url "[^"]+"$/  url "$ENV{URL}"/' "$file"
+          grep -qF "$URL" "$file"
+          grep -q "$SHA" "$file"
+          ruby -c "$file"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "$CASK $VERSION" "$file"
+          git push origin HEAD:main
