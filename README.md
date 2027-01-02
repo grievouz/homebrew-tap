@@ -1,36 +1,32 @@
 # homebrew-tap
 
-A [Homebrew tap](https://docs.brew.sh/Taps) hosting formulas for [grievouz](https://github.com/grievouz)'s tools.
-
-## Formulas
-
-### git-wt
-
-Git worktree helper. Source: [grievouz/git-wt](https://github.com/grievouz/git-wt).
-
 ```sh
-brew install grievouz/tap/git-wt
+brew tap grievouz/tap
+brew trust --tap grievouz/tap
+brew install grievouz/tap/<name>
 ```
 
-### discoctl
+## Apps
 
-Scriptable Discord command-line client. Source: [grievouz/discoctl](https://github.com/grievouz/discoctl).
+<!-- Casks -->
+| Name | Version | |
+| --- | --- | --- |
+| [alacritty](https://github.com/alacritty/alacritty) | 0.17.0 | GPU-accelerated terminal emulator |
+| [deskwarden](https://github.com/grievouz/deskwarden) | 0.1.3 | Menu bar SSH agent and secrets socket for Bitwarden vaults |
+| [multiplay](https://github.com/grievouz/multiplay) | 0.2.0 | Play and mix many YouTube videos at once |
+| [panekiller](https://github.com/grievouz/panekiller) | 0.1.3 | Tiling window manager with workspaces |
+| [swift-quit](https://github.com/grievouz/swift-quit) | 1.0.1 | Quit apps after their last window closes |
+| [ytm-rs](https://github.com/grapedjuice/ytm-rs) | 0.5.2 | Native YouTube Music desktop app |
+<!-- end -->
 
-After its first tagged release:
+## Command line
 
-```sh
-brew install grievouz/tap/discoctl
-```
-
-Until then, install the current `main` branch:
-
-```sh
-brew install grievouz/tap/discoctl --HEAD
-```
-
-## Contributing
-
-Contributions are welcome! Open an issue or submit a pull request on this repository. For bugs in a specific formula's upstream tool, please file them in the tool's own repository (linked in the table above).
+<!-- Formula -->
+| Name | Version | |
+| --- | --- | --- |
+| [discoctl](https://github.com/grievouz/discoctl) | 0.4.0 | Scriptable Discord command-line client |
+| [git-wt](https://github.com/grievouz/git-wt) | 0.2.6 | Git worktree helper |
+<!-- end -->
 
 ## License
 

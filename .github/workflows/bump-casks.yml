@@ -37,7 +37,8 @@ jobs:
               return
             fi
             if [[ -n "$version" ]]; then
-              git add "Casks/${cask}.rb"
+              .github/scripts/readme.rb
+              git add "Casks/${cask}.rb" README.md
               git commit -m "${cask} ${version}"
             fi
           }

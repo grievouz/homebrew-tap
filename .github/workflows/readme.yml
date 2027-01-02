@@ -1,0 +1,30 @@
+name: Update the README
+
+# For changes that are pushed by people and by other repos. The workflows in here do it themselves.
+on:
+  push:
+    branches: [main]
+    paths: ["Casks/**", "Formula/**", README.md, .github/scripts/readme.rb]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme
+  cancel-in-progress: false
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - run: |
+          .github/scripts/readme.rb
+          git diff --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am "update the README"
+          git pull --rebase origin main
+          git push origin HEAD:main
