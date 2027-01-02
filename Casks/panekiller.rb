@@ -23,8 +23,6 @@ cask "panekiller" do
   caveats do
     <<~EOS
       Quit every other window manager before you open Panekiller.
-      It is not notarized by Apple, so macOS may ask you to allow it in
-      System Settings > Privacy & Security the first time.
     EOS
   end
 end

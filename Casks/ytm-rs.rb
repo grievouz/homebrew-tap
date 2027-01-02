@@ -32,8 +32,8 @@ cask "ytm-rs" do
 
   caveats do
     <<~EOS
-      ytm-rs is not notarized by Apple. If macOS blocks it on first launch, run:
-        xattr -dr com.apple.quarantine #{appdir}/ytm-rs.app
+      This is ytm-rs's own build, signed by grievouz and notarized by Apple.
+      When it updates itself, it goes back to the build without that.
     EOS
   end
 end

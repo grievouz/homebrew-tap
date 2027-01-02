@@ -18,7 +18,6 @@ cask "swift-quit" do
   caveats do
     <<~EOS
       Enable Swift Quit in System Settings > Privacy & Security > Accessibility.
-      Releases are ad-hoc signed and are not notarized by Apple.
     EOS
   end
 end

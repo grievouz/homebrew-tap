@@ -12,11 +12,4 @@ cask "deskwarden" do
 
   app "Deskwarden.app"
   uninstall quit: "io.github.grievouz.deskwarden"
-
-  caveats do
-    <<~EOS
-      Deskwarden is ad-hoc signed and not notarized by Apple.
-      Updates may require renewed Keychain access.
-    EOS
-  end
 end

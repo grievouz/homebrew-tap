@@ -35,8 +35,8 @@ cask "alacritty" do
 
   caveats do
     <<~EOS
-      Alacritty is ad-hoc signed and not notarized by Apple.
-      The upstream homebrew/cask entry was disabled for that reason on 2026-09-01.
+      This is Alacritty's own build, signed by grievouz and notarized by Apple.
+      It isn't an official Alacritty release.
     EOS
   end
 end

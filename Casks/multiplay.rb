@@ -19,8 +19,7 @@ cask "multiplay" do
 
   caveats do
     <<~EOS
-      multiplay is ad-hoc signed and not notarized by Apple.
-      It downloads yt-dlp when it is first opened.
+      multiplay downloads yt-dlp when it is first opened.
     EOS
   end
 end
