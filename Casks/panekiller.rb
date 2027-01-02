@@ -1,6 +1,6 @@
 cask "panekiller" do
-  version "0.1.2"
-  sha256 "e9dfbcf2ef0828486fd19bdf1b4b3e64a44b7d69dc2ea984cdd5edf228cdc3e0"
+  version "0.1.3"
+  sha256 "8c7663c34107d5017cedff239ec76616836cb9063b8fff814b6492d1760287fe"
 
   url "https://github.com/grievouz/panekiller/releases/download/v#{version}/Panekiller-#{version}-arm64.zip"
   name "Panekiller"
@@ -23,8 +23,8 @@ cask "panekiller" do
   caveats do
     <<~EOS
       Quit every other window manager before you open Panekiller.
-      It is ad-hoc signed and not notarized by Apple, so macOS asks for the
-      Accessibility permission again after each update.
+      It is not notarized by Apple, so macOS may ask you to allow it in
+      System Settings > Privacy & Security the first time.
     EOS
   end
 end
